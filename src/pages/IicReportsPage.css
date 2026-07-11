@@ -1,0 +1,428 @@
+/* ================================================================
+   IIC Reports — Public Page Styles
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=PT+Sans+Narrow:wght@400;700&display=swap');
+
+/* ---------- Page Background ---------- */
+.iic-reports-page {
+  background: #f4f6fb;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* ---------- Floating Admin FAB ---------- */
+.iic-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 1000;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(26, 35, 126, 0.88);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 18px rgba(26, 35, 126, 0.35);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  text-decoration: none;
+  gap: 0;
+}
+.iic-fab i {
+  font-size: 18px;
+  flex-shrink: 0;
+  transition: margin 0.3s ease;
+}
+.iic-fab .iic-fab-text {
+  max-width: 0;
+  opacity: 0;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transition: max-width 0.35s ease, opacity 0.25s ease, margin-left 0.3s ease;
+  margin-left: 0;
+  overflow: hidden;
+}
+.iic-fab:hover {
+  width: 112px;
+  border-radius: 22px;
+  background: rgba(26, 35, 126, 0.95);
+  box-shadow: 0 6px 24px rgba(26, 35, 126, 0.45);
+}
+.iic-fab:hover .iic-fab-text {
+  max-width: 70px;
+  opacity: 1;
+  margin-left: 8px;
+}
+
+/* ---------- Banner ---------- */
+.iic-banner {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 45%, #b71c1c 100%);
+  position: relative;
+  padding: 52px 20px 44px;
+  text-align: center;
+  overflow: hidden;
+}
+.iic-banner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20 0v40M0 20h40' stroke='white' stroke-opacity='0.04' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  pointer-events: none;
+}
+.iic-banner-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+.iic-banner-icon i {
+  font-size: 26px;
+  color: #fff;
+}
+.iic-banner h1 {
+  font-family: 'PT Sans Narrow', Arial, sans-serif;
+  font-size: 42px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+  margin: 0 0 8px;
+  position: relative;
+}
+.iic-banner p {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+  margin: 0;
+  position: relative;
+}
+
+/* ---------- Filter Bar ---------- */
+.iic-filter-bar {
+  max-width: 960px;
+  margin: -22px auto 0;
+  position: relative;
+  z-index: 10;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.07);
+  padding: 14px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.iic-filter-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.iic-filter-left i {
+  color: #1a237e;
+  font-size: 16px;
+}
+.iic-filter-left label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a237e;
+  white-space: nowrap;
+}
+.iic-filter-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: #f0f2ff url("data:image/svg+xml,%3Csvg fill='%231a237e' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 7l3-3 3 3zm0 6l3 3 3-3z'/%3E%3C/svg%3E") no-repeat right 10px center/16px;
+  border: 1.5px solid #c5cae9;
+  border-radius: 8px;
+  padding: 7px 36px 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #1a237e;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.iic-filter-select:focus {
+  border-color: #1a237e;
+  box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.1);
+}
+.iic-filter-count {
+  background: #e8eaf6;
+  color: #1a237e;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ---------- Empty State ---------- */
+.iic-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: #9e9e9e;
+}
+.iic-empty i {
+  font-size: 52px;
+  margin-bottom: 16px;
+  display: block;
+  color: #bdbdbd;
+}
+.iic-empty p {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* ---------- Session Group ---------- */
+.iic-session-group {
+  max-width: 960px;
+  margin: 32px auto 0;
+  padding: 0 8px;
+}
+.iic-session-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.iic-session-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, #1a237e, #283593);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 7px 18px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.iic-session-badge i {
+  font-size: 12px;
+}
+.iic-session-line {
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, #c5cae9, transparent);
+}
+.iic-session-count {
+  background: #e8eaf6;
+  color: #1a237e;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+/* ---------- Report Table ---------- */
+.iic-table-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.iic-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.iic-table thead {
+  background: linear-gradient(90deg, #1a237e, #283593);
+}
+.iic-table thead th {
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 13px 14px;
+  text-align: left;
+  white-space: nowrap;
+}
+.iic-table tbody tr {
+  border-bottom: 1px solid #f0f0f5;
+  transition: background 0.2s;
+}
+.iic-table tbody tr:last-child {
+  border-bottom: none;
+}
+.iic-table tbody tr:hover {
+  background: #f5f7ff;
+}
+.iic-table td {
+  padding: 14px;
+  font-size: 13px;
+  color: #333;
+  vertical-align: middle;
+}
+
+/* S.No badge */
+.iic-sno {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #b71c1c, #d32f2f);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* Thumbnail */
+.iic-thumb {
+  width: 110px;
+  height: 76px;
+  object-fit: cover;
+  border-radius: 7px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Title */
+.iic-title {
+  color: #1a237e;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Date chip */
+.iic-date-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #f0f2ff;
+  color: #1a237e;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+.iic-date-chip i {
+  font-size: 11px;
+}
+
+/* Brief */
+.iic-brief {
+  font-size: 12.5px;
+  color: #555;
+  line-height: 1.5;
+  max-width: 260px;
+}
+
+/* View button */
+.iic-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #b71c1c;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.iic-view-btn i {
+  font-size: 13px;
+}
+.iic-view-btn:hover {
+  background: #7f0000;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(183, 28, 28, 0.3);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  .iic-banner h1 {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+  .iic-banner {
+    padding: 36px 16px 32px;
+  }
+  .iic-filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+    margin: -16px 12px 0;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .iic-filter-left {
+    flex-wrap: wrap;
+  }
+  .iic-filter-count {
+    align-self: flex-end;
+  }
+  .iic-session-group {
+    padding: 0 12px;
+    margin-top: 24px;
+  }
+  /* Hide "About the Event" column */
+  .iic-table th.iic-col-brief,
+  .iic-table td.iic-col-brief {
+    display: none;
+  }
+  .iic-table td {
+    padding: 10px 8px;
+    font-size: 12px;
+  }
+  .iic-table thead th {
+    padding: 10px 8px;
+    font-size: 10px;
+  }
+  .iic-thumb {
+    width: 72px;
+    height: 50px;
+  }
+  .iic-fab {
+    bottom: 18px;
+    right: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .iic-banner h1 {
+    font-size: 22px;
+    letter-spacing: 1.5px;
+  }
+  .iic-banner-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .iic-banner-icon i {
+    font-size: 20px;
+  }
+  .iic-sno {
+    width: 26px;
+    height: 26px;
+    font-size: 11px;
+  }
+  .iic-thumb {
+    width: 56px;
+    height: 40px;
+    border-radius: 5px;
+  }
+}
